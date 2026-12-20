@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Welcome offer</title>
+  <!--[if mso]>
+  <noscript><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+  <![endif]-->
+  <style type="text/css">
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    .email-container { width: 100%; max-width: 600px; }
+    .stack-col { display: block; }
+    @media only screen and (max-width: 600px) {
+      .email-container { width: 100% !important; }
+      .stack-col { display: block !important; width: 100% !important; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .dm-text { color: #F5F4F0 !important; }
+      .light-only { display: none !important; }
+      .dark-only { display: block !important; }
+    }
+    [data-ogsc] .dm-text, [data-ogsb] .dm-text { color: #F5F4F0 !important; }
+  </style>
+</head>
+<body style="margin:0; padding:0; background-color:#F2F2F2;">
+  <!--[if mso | IE]>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td>
+  <![endif]-->
+  <table role="presentation" class="email-container" width="600" cellpadding="0" cellspacing="0" border="0" align="center" style="max-width:600px; background-color:#FFFFFF;">
+    <tr>
+      <td align="center" style="padding:24px;">
+        <img src="https://cdn.klaviyo.com/brand/logo-light.png" alt="Northstar Goods" width="150" height="40" class="light-only" style="display:block; width:150px; height:auto;">
+        <!--[if !mso]><!--><img src="https://cdn.klaviyo.com/brand/logo-dark.png" alt="Northstar Goods" width="150" height="40" class="dark-only" style="display:none; width:150px; height:auto;"><!--<![endif]-->
+      </td>
+    </tr>
+    <tr>
+      <td align="center" style="padding:24px;">
+        <img src="https://cdn.klaviyo.com/brand/hero.jpg" alt="Model wearing the Everyday Tote in olive" width="600" height="400" style="display:block; width:100%; max-width:600px; height:auto;">
+        <h1 class="dm-text" style="margin:16px 0; font-family: Georgia, serif; font-size:28px; color:#111111; background-color:#FFFFFF;">The Everyday Tote is back</h1>
+        <p class="dm-text" style="margin:0 0 16px 0; font-family: Arial, sans-serif; font-size:16px; color:#111111; background-color:#FFFFFF;">Use code {% coupon_code 'WELCOME15' %} at checkout.</p>
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td align="center" bgcolor="#111111" style="background-color:#111111;">
+              <a href="https://northstargoods.com/products/everyday-tote?utm_source=klaviyo&amp;utm_medium=email&amp;utm_campaign=welcome" style="display:inline-block; padding:14px 28px; font-family:Arial, sans-serif; font-size:14px; color:#FFFFFF; text-decoration:none; mso-padding-alt:0;">
+                <!--[if mso]><i style="mso-font-width:150%;mso-text-raise:21pt" hidden>&emsp;</i><span style="mso-text-raise:10pt;"><![endif]-->Shop the tote<!--[if mso]></span><i style="mso-font-width:150%;" hidden>&emsp;&#8203;</i><![endif]-->
+              </a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" style="padding:24px; font-family:Arial, sans-serif; font-size:12px; color:#111111; background-color:#FFFFFF;">
+        {{ organization.name }} · {{ organization.full_address }}<br>
+        <a href="{% manage_preferences_link %}" style="color:#111111;">Manage Preferences</a>
+        ·
+        <a href="{% unsubscribe_link %}" style="color:#111111;">Unsubscribe</a>
+      </td>
+    </tr>
+  </table>
+  <!--[if mso | IE]>
+  </td></tr></table></td></tr></table>
+  <![endif]-->
+</body>
+</html>

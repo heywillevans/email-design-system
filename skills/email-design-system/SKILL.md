@@ -50,13 +50,20 @@ node <SKILL_DIR>/scripts/build-email.mjs \
 ```bash
 node <SKILL_DIR>/scripts/lint-email.mjs ./output/email.html --tokens ./tokens.json
 ```
-4. **Optional — Render Full-Height Desktop, Mobile & Dark-Mode PNG Previews:**
+4. **Run the FlowCandy Email QA Auditor before Klaviyo export:**
+```bash
+# Use --mode eds only while the HTML still has foundation placeholder URLs/images.
+# Switch to the default production mode after real brand URLs and Klaviyo CDN assets are in place.
+node <SKILL_DIR>/scripts/qa-audit.mjs ./output/email.html --tokens ./tokens.json --mode eds
+```
+   Read `references/email-qa-auditor.md` and `references/flowcandy-qa-checklists.md`. Fix every **Blocker**, log the exact KB size, then complete the Manual Checks (from name/address, subject, preview text, approved design parity, mobile preview, live coupon/feed test, UTMs, Smart Sending, segment, Email on Acid / Outlook).
+5. **Optional — Render Full-Height Desktop, Mobile & Dark-Mode PNG Previews:**
 ```bash
 node <SKILL_DIR>/scripts/render-preview.mjs ./output/email.html --mobile --dark --out-dir ./output/previews/
 ```
-5. **Optional — Stage in Figma for Client Approval:**
+6. **Optional — Stage in Figma for Client Approval:**
    - Before building in Figma, read `references/figma-eds-spec.md` (covers `whoami` Full-seat/Pro check, canonical 4-page structure, calling `resize()` **before** `textAutoResize = 'HEIGHT'`, clearing default white fills on nested auto-layout containers, and mandatory visual QA screenshots).
-6. **Export to Klaviyo (Preferred: Native Drag-and-Drop via API `2026-10-15`):**
+7. **Export to Klaviyo (Preferred: Native Drag-and-Drop via API `2026-10-15`):**
    - **Always read `references/klaviyo-native-drag-and-drop-spec.md` before pushing via API.** Require a **Private API Key (`pk_...`)** with **Templates: Full Access** + **Images: Full Access** (not the 6-char Public Site ID).
    - **Step A — Upload real brand logo PNG + product images to Klaviyo CDN:**
 ```bash
@@ -73,6 +80,7 @@ node <SKILL_DIR>/scripts/push-klaviyo.mjs ./output/abandoned-cart-native.json --
 node <SKILL_DIR>/scripts/push-klaviyo.mjs ./output/email.html --mode hybrid --name "My Email"
 node <SKILL_DIR>/scripts/push-klaviyo.mjs ./output/universal-blocks/ --mode universal --prefix "Brand | "
 ```
+   Hybrid push runs `qa-audit.mjs` first and refuses Blockers unless `--force` is passed. Use `--qa-mode eds` only for foundation HTML.
 
 ## Reference Files
 - `blocks/manifest.json` — All **100 modular blocks across 16 categories**, 5 atomic primitives, slot limits, and preview image paths (`docs/assets/blocks/<ID>.png`).
@@ -80,4 +88,16 @@ node <SKILL_DIR>/scripts/push-klaviyo.mjs ./output/universal-blocks/ --mode univ
 - `references/klaviyo-native-drag-and-drop-spec.md` — **READ BEFORE KLAVIYO API PUSH:** Native `SYSTEM_DRAGGABLE` templates, `content_type: "section"` Universal Content (`2026-10-15`), `content_color_type: "section"` 600px desktop framing, `asset_id` uploads, mobile-safe pills, and native multi-column `DYN-01` rules.
 - `references/figma-eds-spec.md` — **READ BEFORE FIGMA EDS BUILD:** Plan/seat preflight, 4-page structure, `resize()`-before-`HEIGHT` text rule, clearing auto-layout white fills, and 1:1 Klaviyo parity.
 - `references/klaviyo-hybrid-spec.md` — Klaviyo `USER_DRAGGABLE` Hybrid HTML regions, Outlook & dark-mode guidelines.
+- `references/email-qa-auditor.md` — FlowCandy Email QA Auditor categories, severities, 102 KB logging, and CLI usage.
+- `references/flowcandy-qa-checklists.md` — Implementation (Developer) and PM Quality Control checklists, split into automated HTML checks vs Manual Checks.
 - `PROMPTS.md` (repo root) — Copy-paste Prompt Cookbook for styling from URL/Ads/Klaviyo MCP/Figma MCP, composing from the 100 blocks, and multi-client Klaviyo agency setups.
+
+## Workflow 3 — FlowCandy Klaviyo Implementation & QA
+
+Use this path for production client work:
+1. Replace foundation URLs (`yourstore.example`) and gallery placeholder images with real brand URLs and Klaviyo CDN assets (`push-klaviyo.mjs --upload-image`).
+2. Keep email-safe font fallbacks (`Georgia, serif` / `Arial, sans-serif`) and a compliance footer (`FTR-01` / `FTR-02` / `FTR-03` / `FTR-05`) with `{% unsubscribe_link %}`.
+3. Keep dynamic coupons as `{% coupon_code 'NAME' %}` unless the campaign explicitly uses a static code.
+4. Compile, lint, then run `qa-audit.mjs` in production mode. Do not push while Blockers remain.
+5. After Klaviyo import/push, compare the rendered email to the approved design / design spec / brand tokens, including mobile.
+6. Complete the Manual Checks in `references/flowcandy-qa-checklists.md` and log exact KB + finding IDs in ClickUp.

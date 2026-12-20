@@ -2,7 +2,7 @@
 /**
  * lint-email.mjs
  * Lightweight email HTML, Outlook/Dark-Mode hygiene & Klaviyo Hybrid syntax checker
- * (zero external dependencies).
+ * (zero external dependencies). For FlowCandy production QA, also run qa-audit.mjs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -111,8 +111,11 @@ export function lintEmailHtml(html, options = {}) {
     if (!/<html[^>]*lang="[^"]+"/i.test(html)) errors.push('Missing lang attribute on <html>.');
     if (!/<meta[^>]*name="viewport"/i.test(html)) errors.push('Missing responsive viewport <meta> tag.');
     if (!/\{%\s*unsubscribe/i.test(html)) errors.push('Missing Klaviyo {% unsubscribe %} or {% unsubscribe_link %} compliance tag.');
-    if (bytes > 95 * 1024) errors.push(`HTML size is ${kb} KB — exceeds 95 KB safe ceiling (Gmail clips at 102 KB).`);
-    else if (bytes > 80 * 1024) warnings.push(`HTML size is ${kb} KB — approaching Gmail's 102 KB clipping limit.`);
+    if (!/<meta[^>]*name=["']color-scheme["']/i.test(html)) errors.push('Missing <meta name="color-scheme">.');
+    if (!/<meta[^>]*name=["']supported-color-schemes["']/i.test(html)) errors.push('Missing <meta name="supported-color-schemes">.');
+    if (!/<!--\[if\s+mso/i.test(html)) errors.push('Missing Outlook MSO conditional comments.');
+    if (bytes >= 102 * 1024) errors.push(`HTML size is ${kb} KB (${bytes} bytes) — at or over Gmail's 102 KB clipping limit.`);
+    else if (bytes >= 90 * 1024) warnings.push(`HTML size is ${kb} KB (${bytes} bytes) — approaching Gmail's 102 KB clipping limit.`);
   }
 
   if (/<script[\s>]/i.test(html)) errors.push('Forbidden <script> tag found.');
@@ -151,6 +154,7 @@ export function lintEmailHtml(html, options = {}) {
   const forbiddenUrlPattern = /(example\.com|placeholder\.com|via\.placeholder|loremflickr|unsplash\.com\/random|picsum\.photos)/i;
   for (const img of imgTags) {
     if (!/\balt="/i.test(img)) errors.push('Image missing alt attribute.');
+    if (!/\bwidth="/i.test(img)) errors.push('Image missing explicit width attribute (required for Outlook).');
     const srcMatch = img.match(/\bsrc="([^"]*)"/i);
     if (!srcMatch || !srcMatch[1].trim()) {
       errors.push('Image has empty src attribute.');

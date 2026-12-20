@@ -145,12 +145,22 @@ node skills/email-design-system/scripts/build-email.mjs \
 # Verify 102 KB ceiling, contrast, dark mode, Outlook MSO & Klaviyo tags
 node skills/email-design-system/scripts/lint-email.mjs ./output/email.html
 
+# FlowCandy Email QA Auditor (Markdown report + ClickUp-ready KB size)
+# Use --mode eds while the file still has foundation placeholder URLs/images.
+node skills/email-design-system/scripts/qa-audit.mjs ./output/email.html --mode eds
+node skills/email-design-system/scripts/qa-audit.mjs ./output/email.html --json --out ./output/qa-report.json
+
 # Optional: push directly to Klaviyo via API (add --dry-run to preview first)
+# Hybrid push runs the QA auditor and refuses Blockers unless --force is passed.
 KLAVIYO_API_KEY=pk_... node skills/email-design-system/scripts/push-klaviyo.mjs ./output/email.html --mode hybrid --name "EDS | Promo Email"
 KLAVIYO_API_KEY=pk_... node skills/email-design-system/scripts/push-klaviyo.mjs ./output/universal-blocks/ --mode universal
 ```
 
 Or upload `./output/email.html` directly in **Klaviyo → Content → Templates → Import**.
+
+### Email QA Auditor
+
+Before send, run the FlowCandy QA auditor. It reports findings as `Blocker` / `Warning` / `Manual Check` with stable category codes (`QA-SIZE`, `QA-DARK`, `QA-OUTLOOK`, `QA-CONTRAST`, `QA-ALT`, `QA-LINK`, `QA-KLAVIYO`, `QA-ASSET`, `QA-MOBILE`, `QA-MANUAL`) and the exact HTML KB for ClickUp logging. Automated checks cover dark mode, Outlook, Gmail 102 KB clipping, contrast, alt text, links/HTML validity, and Klaviyo merge/coupon/feed tags. Pre-send items such as from name, subject line, preview text, approved design parity, live coupon/feed tests, UTMs, Smart Sending, segment, and Email on Acid stay Manual Checks. See [`references/email-qa-auditor.md`](skills/email-design-system/references/email-qa-auditor.md) and [`references/flowcandy-qa-checklists.md`](skills/email-design-system/references/flowcandy-qa-checklists.md).
 
 ---
 

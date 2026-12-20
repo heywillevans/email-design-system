@@ -49,7 +49,8 @@ Meta Ad Library static ads and landing page:
    (e.g., BAN-01, HDR-01, HERO-01, CPN-01, PROD-03, BRND-01, BRND-02, FTR-01), tailoring
    the copy so the email mirrors our top Meta ad angle while staying within each block's
    slot word-count limits.
-4. Compile to ./output/welcome-ad-matched.html and verify with lint-email.mjs.
+4. Compile to ./output/welcome-ad-matched.html, verify with lint-email.mjs, then run
+   qa-audit.mjs and fix every Blocker before Klaviyo export.
 ```
 
 ---
@@ -131,18 +132,22 @@ For each email:
   (preserving all Klaviyo dynamic tags like {{ event.extra.checkout_url }}, {{ event.Name }},
   and {% coupon_code %}).
 - Compile to ./output/flows/<flow>.html and export shared blocks to ./output/universal-blocks/.
-- Lint every file with lint-email.mjs and report a summary table (file, blocks, KB, PASS/FAIL).
+- Lint every file with lint-email.mjs, run qa-audit.mjs, and report a summary table
+  (file, blocks, exact KB, QA PASS/FAIL, Blocker count).
 ```
 
-### 5C. Pre-Send Dark Mode, Outlook & 102 KB Audit
+### 5C. Pre-Send Dark Mode, Outlook, 102 KB & FlowCandy QA Audit
 ```text
-Run lint-email.mjs on every HTML file in ./output/ and check:
-1. Total file size is under 90 KB (safe margin below Gmail's 102 KB clip limit).
-2. Zero relative ./assets/placeholders/ URLs remain in production HTML.
+Run lint-email.mjs and qa-audit.mjs on every HTML file in ./output/ and check:
+1. Log the exact HTML KB from qa-audit.mjs. Fail at/over 102 KB; warn from 90 KB.
+2. Production HTML has real brand URLs and Klaviyo CDN images — no foundation placeholders.
 3. All Klaviyo dynamic variables, coupon tags, and {% unsubscribe_link %} compliance links
    are intact and never nested inside duplicate <a> tags.
-4. Render desktop, mobile, and dark-mode previews with render-preview.mjs and flag any
-   contrast, wrapping, or logo visibility issues before we push to Klaviyo.
+4. Dark mode, Outlook, contrast, alt text, and link checks have zero Blockers.
+5. Render desktop, mobile, and dark-mode previews with render-preview.mjs.
+6. Complete Manual Checks: from name/address, subject, preview text, approved design
+   parity, mobile preview, live coupon/feed test, UTMs, Smart Sending, segment,
+   and Email on Acid / Outlook. Log finding IDs in ClickUp.
 ```
 
 ---
@@ -178,6 +183,10 @@ node <SKILL_DIR>/scripts/build-email.mjs \
   --universal-dir "brands/$CLIENT/output/universal-blocks/"
 
 node <SKILL_DIR>/scripts/lint-email.mjs \
+  "brands/$CLIENT/output/abandoned-checkout.html" \
+  --tokens "brands/$CLIENT/tokens.json"
+
+node <SKILL_DIR>/scripts/qa-audit.mjs \
   "brands/$CLIENT/output/abandoned-checkout.html" \
   --tokens "brands/$CLIENT/tokens.json"
 ```

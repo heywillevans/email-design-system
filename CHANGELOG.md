@@ -2,6 +2,18 @@
 
 All notable changes to `heywillevans/email-design-system` are documented in this file.
 
+## [1.4.0] - 2026-12-20
+
+### Added
+- **FlowCandy Email QA Auditor (`scripts/qa-audit.mjs`):** Production HTML audit with Markdown/JSON reports, exact Gmail 102 KB byte/KB logging, and consistent finding IDs (`QA-SIZE`, `QA-DARK`, `QA-OUTLOOK`, `QA-CONTRAST`, `QA-ALT`, `QA-LINK`, `QA-KLAVIYO`, `QA-ASSET`, `QA-MOBILE`, `QA-MANUAL`) at `Blocker` / `Warning` / `Manual Check` severity.
+- **QA references:** `references/email-qa-auditor.md` and `references/flowcandy-qa-checklists.md` covering Implementation (Developer) and PM Quality Control, with automated HTML checks separated from pre-send Manual Checks.
+- **Tests:** `tests/qa-audit.test.mjs` plus pass/fail fixtures for clipping, merge tags, alt text, Outlook, links, and nested unsubscribe tags. `npm test` now runs these after gallery build and block lint.
+
+### Changed
+- **Klaviyo export hygiene:** `build-email.mjs` prints exact bytes/KB and fails at/over 102 KB; `lint-email.mjs` checks color-scheme metas, MSO comments, image width, and the 102 KB ceiling; hybrid `push-klaviyo.mjs` runs the QA auditor and refuses Blockers unless `--force`.
+- **`_shell.html`:** Added `:root { color-scheme: light dark; }` alongside existing dark-mode metas and CSS.
+- **`FTR-03`:** Added a manage-preferences link beside unsubscribe.
+
 ## [1.3.0] - 2026-12-01
 
 ### Added

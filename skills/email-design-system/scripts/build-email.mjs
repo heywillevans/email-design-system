@@ -242,12 +242,23 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 
   const { fullHtml, compiledBlocks } = compileEmail(config, tokensOverride, options);
 
+  const bytes = Buffer.byteLength(fullHtml, 'utf8');
+  const kb = Number((bytes / 1024).toFixed(2));
+  const sizeNote = `${bytes} bytes, ${kb} KB`;
+
   if (args.out) {
     fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });
     fs.writeFileSync(path.resolve(args.out), fullHtml);
-    console.log(`Built ${args.out} (${(Buffer.byteLength(fullHtml, 'utf8') / 1024).toFixed(1)} KB, ${compiledBlocks.length} blocks)`);
+    console.log(`Built ${args.out} (${sizeNote}, ${compiledBlocks.length} blocks)`);
   } else {
     process.stdout.write(fullHtml);
+  }
+
+  if (bytes >= 102 * 1024) {
+    console.error(`✗ HTML size is ${kb} KB — at or over Gmail's 102 KB clipping limit. Log the exact KB and reduce markup before Klaviyo export.`);
+    process.exitCode = 1;
+  } else if (bytes >= 90 * 1024) {
+    console.error(`! HTML size is ${kb} KB — approaching Gmail's 102 KB clipping limit.`);
   }
 
   if (args['universal-dir']) {

@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { auditEmailHtml, formatMarkdown } from './qa-audit.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_DIR = path.resolve(__dirname, '..');
@@ -52,7 +53,7 @@ function formatBlockName(base, manifestNames, prefix) {
 
 function parseArgs(argv) {
   const args = { positional: [] };
-  const valueFlags = new Set(['mode', 'name', 'prefix', 'upload-image', 'save-html']);
+  const valueFlags = new Set(['mode', 'name', 'prefix', 'upload-image', 'save-html', 'qa-mode']);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith('--')) {
@@ -189,7 +190,7 @@ async function main() {
       '  node push-klaviyo.mjs <template.json> --mode native-template [--name "Template Name"] [--save-html out.html] [--dry-run]\n' +
       '  node push-klaviyo.mjs <section.json-or-dir> --mode native-section [--prefix "Brand | "] [--dry-run]\n' +
       '  node push-klaviyo.mjs --upload-image <file.png> [--name "logo"] [--dry-run]\n' +
-      '  node push-klaviyo.mjs <email.html> --mode hybrid [--name "Template Name"] [--dry-run]\n' +
+      '  node push-klaviyo.mjs <email.html> --mode hybrid [--name "Template Name"] [--qa-mode production|eds] [--force] [--dry-run]\n' +
       '  node push-klaviyo.mjs <block.html-or-dir> --mode universal [--prefix "Brand | "] [--dry-run]'
     );
     process.exit(1);
@@ -255,6 +256,12 @@ async function main() {
   } else if (mode === 'hybrid') {
     if (!stat.isFile()) throw new Error('In --mode hybrid, provide a single compiled .html template file.');
     const html = fs.readFileSync(resolved, 'utf8');
+    const qaMode = args['qa-mode'] === 'eds' ? 'eds' : 'production';
+    const qa = auditEmailHtml(html, { label: resolved, mode: qaMode, includeManual: true });
+    console.log(formatMarkdown(qa));
+    if (!qa.ok && !args.force) {
+      throw new Error(`QA audit found ${qa.stats.blockers} blocker(s) (${qa.stats.kb} KB). Fix them or re-run with --force.`);
+    }
     const name = args.name || `EDS | ${path.basename(resolved, '.html')}`;
     const payload = {
       data: {

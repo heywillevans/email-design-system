@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Link failures</title>
+  <style>
+    :root { color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { .dm-text { color: #fff; } }
+    [data-ogsc] .dm-text, [data-ogsb] .dm-text { color: #fff; }
+    @media only screen and (max-width: 600px) { .stack-col { display:block; } }
+  </style>
+</head>
+<body>
+  <!--[if mso]><table role="presentation" width="600"><tr><td><![endif]-->
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
+    <tr>
+      <td>
+        <a href="#">Shop now</a>
+        <a href="">Empty</a>
+        <a href="javascript:alert(1)">Bad</a>
+        <a href="mailto:not-an-email">Mail</a>
+        <a href="tel:abc">Call</a>
+        <p>Unclosed paragraph
+        <a href="{% unsubscribe_link %}">Unsubscribe</a>
+      </td>
+    </tr>
+  </table>
+  <!--[if mso]></td></tr></table><![endif]-->
+</body>
+</html>

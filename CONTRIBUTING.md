@@ -25,6 +25,12 @@ npm run build:all
 # Verify all modular blocks
 npm run lint:all
 
+# Run FlowCandy QA auditor tests
+npm run test:qa
+
+# Audit a built email
+npm run qa -- ./output/email.html --mode eds
+
 # Run full check
 npm test
 ```

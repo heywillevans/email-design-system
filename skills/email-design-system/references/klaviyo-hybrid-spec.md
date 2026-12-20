@@ -83,3 +83,9 @@ When marketers edit copy inside a `klaviyo-text-block`, Klaviyo may rewrite inli
 | Loyalty / Store Credit | `{{ person\|lookup:'loyalty_points'\|default:'0' }}` / `{{ person\|lookup:'store_credit'\|default:'$0' }}` |
 | 1-Click Zero-Party Poll | `{% update_property_link 'skin_goal' 'hydration' 'https://yourstore.com/collections/hydration' %}` |
 | Required Footer Compliance | `<a href="{% unsubscribe_link %}">Unsubscribe</a>`, `<a href="{% manage_preferences_link %}">Manage Preferences</a>`, `{{ organization.name }}`, `{{ organization.full_address }}` *(never nest `{% unsubscribe '...' %}` inside an `<a>` tag)* |
+
+---
+
+## 5. FlowCandy Production QA
+
+After compiling Hybrid HTML, run `scripts/qa-audit.mjs` before Klaviyo import/push. Production emails must use real brand URLs and Klaviyo CDN assets, stay under Gmail's 102 KB clip limit, and pass dark-mode, Outlook, contrast, alt-text, link, and merge-tag checks. Hybrid `push-klaviyo.mjs --mode hybrid` runs the auditor automatically. See [`email-qa-auditor.md`](./email-qa-auditor.md) and [`flowcandy-qa-checklists.md`](./flowcandy-qa-checklists.md).

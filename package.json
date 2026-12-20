@@ -1,6 +1,6 @@
 {
   "name": "@heywillevans/email-design-system",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "An open-source Email Design System & cross-agent skill with 100 modular Klaviyo drag-and-drop (USER_DRAGGABLE) email blocks across 16 categories and clean Brand DNA styling hooks.",
   "type": "module",
   "license": "MIT",
@@ -30,8 +30,10 @@
     "build:all": "node skills/email-design-system/scripts/build-gallery.mjs",
     "lint": "node skills/email-design-system/scripts/lint-email.mjs",
     "lint:all": "node skills/email-design-system/scripts/lint-all.mjs",
+    "qa": "node skills/email-design-system/scripts/qa-audit.mjs",
     "preview": "node skills/email-design-system/scripts/render-preview.mjs",
     "push:klaviyo": "node skills/email-design-system/scripts/push-klaviyo.mjs",
-    "test": "npm run build:all && npm run lint:all"
+    "test:qa": "node --test tests/qa-audit.test.mjs",
+    "test": "npm run build:all && npm run lint:all && npm run test:qa"
   }
 }

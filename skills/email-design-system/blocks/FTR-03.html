@@ -5,7 +5,8 @@
     <div class="klaviyo-block klaviyo-text-block dm-border" style="text-align: left; border-top: 1px solid {{tokens.colors.border_subtle}}; padding-top: 16px;">
       <p class="dm-sub" style="margin: 0; font-family: {{tokens.typography.font_body}}; font-size: 12px; line-height: 1.6; color: {{tokens.colors.text_muted}};">
         Sent from {{ organization.name }}, {{ organization.full_address }}.<br/>
-        Not feeling these notes? <a href="{% unsubscribe_link %}" class="dm-sub" style="color: {{tokens.colors.text_secondary}}; text-decoration: underline;">Unsubscribe here</a>.
+        Not feeling these notes? <a href="{% manage_preferences_link %}" class="dm-sub" style="color: {{tokens.colors.text_secondary}}; text-decoration: underline;">Manage preferences</a>
+        or <a href="{% unsubscribe_link %}" class="dm-sub" style="color: {{tokens.colors.text_secondary}}; text-decoration: underline;">unsubscribe here</a>.
       </p>
     </div>
   </td>
